@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formelsammlung</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            color: #222;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background: linear-gradient(120deg, #232526 0%, #414345 100%);
+            color: #eee;
+        }
+        header {
+            background: #2a5298;
+            color: #fff;
+            padding: 1.5rem 0 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(42,82,152,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        body.dark-mode header {
+            background: #222;
+            color: #b6c6e6;
+        }
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        body.dark-mode header h1 {
+            background: #222;
+            color: #b6c6e6;
+        }
+        nav {
+            margin-top: 0.5rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        body.dark-mode nav a {
+            color: #ffd700;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        #darkModeToggle {
+            position: fixed;
+            bottom: 1.2rem;
+            left: 1.2rem;
+            z-index: 2000;
+            background: #ffd700;
+            color: #2a5298;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(42,82,152,0.12);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode #darkModeToggle {
+            background: #222;
+            color: #ffd700;
+        }
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(42,82,152,0.08);
+            padding: 2rem;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode main {
+            background: #232526;
+            color: #eee;
+        }
+        .formel-tabelle h2 {
+            margin-top: 0;
+            color: #2a5298;
+        }
+        body.dark-mode .formel-tabelle h2 {
+            color: #b6c6e6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        body.dark-mode table {
+            background: #414345;
+        }
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e0eafc;
+        }
+        body.dark-mode th, body.dark-mode td {
+            border-bottom: 1px solid #232526;
+        }
+        th {
+            background: #e0eafc;
+            color: #2a5298;
+            font-weight: 600;
+        }
+        body.dark-mode th {
+            background: #232526;
+            color: #b6c6e6;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .formel-kategorie {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: #e0eafc;
+            color: #2a5298;
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+        }
+        body.dark-mode .formel-kategorie {
+            background: #232526;
+            color: #ffd700;
+        }
+        .favorite {
+            color: #ffd700;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: color 0.2s;
+        }
+        .favorite.active {
+            color: #ff9800;
+        }
+        #sidebar {
+            position:fixed;left:0;top:0;width:170px;height:100vh;background:linear-gradient(120deg,#e0eafc 0%,#b6c6e6 100%);box-shadow:2px 0 16px rgba(42,82,152,0.12);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;z-index:1500;padding:3rem 0 3rem 2.2rem;gap:2rem;border-top-right-radius:22px;border-bottom-right-radius:22px;
+        }
+        #sidebar a {
+            color:#2a5298;
+            text-decoration:none;
+            font-weight:500;
+            font-size:1.35rem;
+            margin-bottom:1.2rem;
+            background:none;
+            box-shadow:none;
+            border-radius:0;
+            padding:0;
+            width:auto;
+            text-align:left;
+            transition:color 0.2s;
+        }
+        #sidebar a:hover {
+            color:#6fa3ef;
+            text-decoration:underline;
+        }
+        body.dark-mode #sidebar {
+            background:linear-gradient(120deg,#232526 0%,#414345 100%);
+        }
+        body.dark-mode #sidebar a {
+            color:#b6c6e6;
+        }
+        body.dark-mode #sidebar a:hover {
+            color:#6fa3ef;
+        }
+        /* Styles für die Suchzeile entfernt, zurück zum sticky Verhalten */
+        body.dark-mode #kontaktSection div {
+            color: #2a5298
+            ;
+        }
+    </style>
+    <!-- MathJax für Formeln -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Formelsammlung Elektrotechnik</h1>
+    </header>
+    <div id="sidebar" style="position:fixed;left:0;top:0;width:170px;height:100vh;background:linear-gradient(120deg,#e0eafc 0%,#b6c6e6 100%);box-shadow:2px 0 16px rgba(42,82,152,0.12);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;z-index:1500;padding:3rem 0 3rem 2.2rem;gap:2rem;border-top-right-radius:22px;border-bottom-right-radius:22px;">
+        <a href="#formelTabelleSection" style="color:#2a5298;text-decoration:none;font-weight:500;font-size:1.35rem;margin-bottom:1.2rem;text-align:left;">🔌 Elektrotechnik</a>
+        <a href="#matheFormeln" style="color:#2a5298;text-decoration:none;font-weight:500;font-size:1.35rem;margin-bottom:1.2rem;text-align:left;">📐 Mathematik</a>
+        <a href="#physikFormeln" style="color:#2a5298;text-decoration:none;font-weight:500;font-size:1.35rem;margin-bottom:1.2rem;text-align:left;">⚛️ Physik</a>
+        <a href="#kontaktSection" style="color:#2a5298;text-decoration:none;font-weight:500;font-size:1.35rem;margin-bottom:1.2rem;text-align:left;">✉️ Kontakt</a>
+    </div>
+    <div style="margin-left:180px;">
+    <main>
+        <input type="text" id="globalSuche" placeholder="Alle Formeln durchsuchen..." style="width:100%;padding:0.5rem;margin-bottom:1rem;border-radius:6px;border:1px solid #e0eafc;position:sticky;top:70px;z-index:1200;background:#fff;">
+        <section class="formel-tabelle" id="formelTabelleSection">
+            <h2>Wichtige Formeln Elektrotechnik</h2>
+            <table id="formelTabelle">
+                <thead>
+                    <tr>
+                        <th>Größe</th>
+                        <th>Formel</th>
+                        <th>Einheit</th>
+                        <th>Beschreibung</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Spannung (U)</td><td>$$U = R \cdot I$$</td><td>V</td><td>Ohmsches Gesetz</td><td><button onclick="copyFormula('U = R * I')">Kopieren</button></td></tr>
+                    <tr><td>Strom (I)</td><td>$$I = \frac{U}{R}$$</td><td>A</td><td>Ohmsches Gesetz</td><td><button onclick="copyFormula('I = U / R')">Kopieren</button></td></tr>
+                    <tr><td>Leistung (P)</td><td>$$P = U \cdot I$$</td><td>W</td><td>Elektrische Leistung</td><td><button onclick="copyFormula('P = U * I')">Kopieren</button></td></tr>
+                    <tr><td>Widerstand (R)</td><td>$$R = \frac{U}{I}$$</td><td>&Omega;</td><td>Ohmsches Gesetz</td><td><button onclick="copyFormula('R = U / I')">Kopieren</button></td></tr>
+                    <tr><td>Energie (W)</td><td>$$W = P \cdot t$$</td><td>J</td><td>Arbeit/Energie</td><td><button onclick="copyFormula('W = P * t')">Kopieren</button></td></tr>
+                    <tr><td>Kapazität (C)</td><td>$$C = \frac{Q}{U}$$</td><td>F</td><td>Kondensator</td><td><button onclick="copyFormula('C = Q / U')">Kopieren</button></td></tr>
+                    <tr><td>Induktivität (L)</td><td>$$L = \frac{U}{\frac{dI}{dt}}$$</td><td>H</td><td>Spule</td><td><button onclick="copyFormula('L = U / (dI / dt)')">Kopieren</button></td></tr>
+                    <tr><td>Frequenz (f)</td><td>$$f = \frac{1}{T}$$</td><td>Hz</td><td>Periodische Vorgänge</td><td><button onclick="copyFormula('f = 1 / T')">Kopieren</button></td></tr>
+                    <tr><td>Impedanz (Z)</td><td>$$Z = \sqrt{R^2 + (X_L - X_C)^2}$$</td><td>&Omega;</td><td>Wechselstromkreis</td><td><button onclick="copyFormula('Z = sqrt(R^2 + (XL - XC)^2)')">Kopieren</button></td></tr>
+                    <tr><td>Blindwiderstand Spule ($$X_L$$)</td><td>$$X_L = \omega L$$</td><td>&Omega;</td><td>Induktiver Blindwiderstand</td><td><button onclick="copyFormula('XL = ω * L')">Kopieren</button></td></tr>
+                    <tr><td>Blindwiderstand Kondensator ($$X_C$$)</td><td>$$X_C = \frac{1}{\omega C}$$</td><td>&Omega;</td><td>Kapazitiver Blindwiderstand</td><td><button onclick="copyFormula('XC = 1 / (ω * C)')">Kopieren</button></td></tr>
+                    <tr><td>Kirchhoffsche Knotenregel</td><td>$$\sum I_{ein} = \sum I_{aus}$$</td><td>A</td><td>Summe der Ströme an einem Knoten</td><td><button onclick="copyFormula('∑Iein = ∑Iaus')">Kopieren</button></td></tr>
+                    <tr><td>Kirchhoffsche Maschenregel</td><td>$$\sum U = 0$$</td><td>V</td><td>Summe der Spannungen in einer Masche</td><td><button onclick="copyFormula('∑U = 0')">Kopieren</button></td></tr>
+                    <tr><td>Spannungsteiler</td><td>$$U_2 = U_{ges} \cdot \frac{R_2}{R_1 + R_2}$$</td><td>V</td><td>Spannung an Widerstand R2</td><td><button onclick="copyFormula('U2 = Uges * (R2 / (R1 + R2))')">Kopieren</button></td></tr>
+                    <tr><td>Stromteiler</td><td>$$I_2 = I_{ges} \cdot \frac{R_1}{R_1 + R_2}$$</td><td>A</td><td>Strom durch Widerstand R2</td><td><button onclick="copyFormula('I2 = Iges * (R1 / (R1 + R2))')">Kopieren</button></td></tr>
+                    <tr><td>Transformator (Spannung)</td><td>$$\frac{U_1}{U_2} = \frac{N_1}{N_2}$$</td><td>-</td><td>Windungsverhältnis</td><td><button onclick="copyFormula('(U1 / U2) = (N1 / N2)')">Kopieren</button></td></tr>
+                    <tr><td>Transformator (Strom)</td><td>$$\frac{I_1}{I_2} = \frac{N_2}{N_1}$$</td><td>-</td><td>Windungsverhältnis</td><td><button onclick="copyFormula('(I1 / I2) = (N2 / N1)')">Kopieren</button></td></tr>
+                    <tr><td>Wirkleistung (P)</td><td>$$P = U \cdot I \cdot \cos\varphi$$</td><td>W</td><td>Wechselstromkreis</td><td><button onclick="copyFormula('P = U * I * cosϕ')">Kopieren</button></td></tr>
+                    <tr><td>Blindleistung (Q)</td><td>$$Q = U \cdot I \cdot \sin\varphi$$</td><td>var</td><td>Wechselstromkreis</td><td><button onclick="copyFormula('Q = U * I * sinϕ')">Kopieren</button></td></tr>
+                    <tr><td>Scheinleistung (S)</td><td>$$S = U \cdot I$$</td><td>VA</td><td>Wechselstromkreis</td><td><button onclick="copyFormula('S = U * I')">Kopieren</button></td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="formel-tabelle" id="matheFormeln">
+            <h2>Wichtige Formeln Mathematik</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Größe</th>
+                        <th>Formel</th>
+                        <th>Beschreibung</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Quadratische Gleichung</td><td>$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</td><td>Lösung der Gleichung $ax^2 + bx + c = 0$</td><td><button onclick="copyFormula('x = (-b ± sqrt(b^2 - 4ac)) / (2a)')">Kopieren</button></td></tr>
+                    <tr><td>Pythagoras</td><td>$$a^2 + b^2 = c^2$$</td><td>Rechtwinkliges Dreieck</td><td><button onclick="copyFormula('a^2 + b^2 = c^2')">Kopieren</button></td></tr>
+                    <tr><td>Kreisfläche</td><td>$$A = \pi r^2$$</td><td>Fläche eines Kreises</td><td><button onclick="copyFormula('A = π * r^2')">Kopieren</button></td></tr>
+                    <tr><td>Lineare Funktion</td><td>$$y = m x + b$$</td><td>Geradengleichung</td><td><button onclick="copyFormula('y = m * x + b')">Kopieren</button></td></tr>
+                    <tr><td>Exponentielles Wachstum</td><td>$$N(t) = N_0 e^{kt}$$</td><td>Wachstums-/Zerfallsgesetz</td><td><button onclick="copyFormula('N(t) = N0 * e^(k * t)')">Kopieren</button></td></tr>
+                    <tr><td>Logarithmus</td><td>$$x = \log_b y$$</td><td>Logarithmus zur Basis b</td><td><button onclick="copyFormula('x = log_b(y)')">Kopieren</button></td></tr>
+                    <tr><td>Binomische Formel 1</td><td>$$ (a+b)^2 = a^2 + 2ab + b^2 $$</td><td>Erste binomische Formel</td><td><button onclick="copyFormula('(a+b)^2 = a^2 + 2ab + b^2')">Kopieren</button></td></tr>
+                    <tr><td>Binomische Formel 2</td><td>$$ (a-b)^2 = a^2 - 2ab + b^2 $$</td><td>Zweite binomische Formel</td><td><button onclick="copyFormula('(a-b)^2 = a^2 - 2ab + b^2')">Kopieren</button></td></tr>
+                    <tr><td>Binomische Formel 3</td><td>$$ (a+b)(a-b) = a^2 - b^2 $$</td><td>Dritte binomische Formel</td><td><button onclick="copyFormula('(a+b)*(a-b) = a^2 - b^2')">Kopieren</button></td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="formel-tabelle" id="physikFormeln">
+            <h2>Wichtige Formeln Physik</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Größe</th>
+                        <th>Formel</th>
+                        <th>Beschreibung</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Kraft</td><td>$$F = m \cdot a$$</td><td>Newtonsche Bewegungsgleichung</td><td><button onclick="copyFormula('F = m * a')">Kopieren</button></td></tr>
+                    <tr><td>Arbeit</td><td>$$W = F \cdot s$$</td><td>Mechanische Arbeit</td><td><button onclick="copyFormula('W = F * s')">Kopieren</button></td></tr>
+                    <tr><td>Impuls</td><td>$$p = m \cdot v$$</td><td>Impuls eines Körpers</td><td><button onclick="copyFormula('p = m * v')">Kopieren</button></td></tr>
+                    <tr><td>Leistung</td><td>$$P = \frac{W}{t}$$</td><td>Physikalische Leistung</td><td><button onclick="copyFormula('P = W / t')">Kopieren</button></td></tr>
+                    <tr><td>Dichte</td><td>$$\rho = \frac{m}{V}$$</td><td>Masse pro Volumen</td><td><button onclick="copyFormula('ρ = m / V')">Kopieren</button></td></tr>
+                    <tr><td>Geschwindigkeit</td><td>$$v = \frac{s}{t}$$</td><td>Weg pro Zeit</td><td><button onclick="copyFormula('v = s / t')">Kopieren</button></td></tr>
+                    <tr><td>Beschleunigung</td><td>$$a = \frac{v}{t}$$</td><td>Geschwindigkeitsänderung pro Zeit</td><td><button onclick="copyFormula('a = v / t')">Kopieren</button></td></tr>
+                    <tr><td>Hookesches Gesetz</td><td>$$F = D \cdot s$$</td><td>Federkraft</td><td><button onclick="copyFormula('F = D * s')">Kopieren</button></td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="formel-tabelle" id="kontaktSection" style="margin-top:2rem;">
+            <h2>Kontakt</h2>
+            <form style="padding:1rem;background:#e0eafc;border-radius:8px;max-width:500px;margin:auto;">
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" style="width:100%;margin-bottom:0.5rem;"><br>
+                <label for="email">E-Mail:</label><br>
+                <input type="email" id="email" name="email" style="width:100%;margin-bottom:0.5rem;"><br>
+                <label for="message">Nachricht:</label><br>
+                <textarea id="message" name="message" rows="4" style="width:100%;margin-bottom:0.5rem;"></textarea><br>
+                <button type="submit" style="background:#2a5298;color:#fff;padding:0.5rem 1.2rem;border:none;border-radius:6px;font-weight:bold;">Absenden</button>
+            </form>
+            <div style="padding:1rem;background:#e0eafc;border-radius:8px;max-width:500px;margin:1rem auto 0 auto;">
+                <p><strong>Name:</strong> Jannis Heming</p>
+                <p><strong>E-Mail:</strong> jannisheming@gmail.com</p>
+                <p><strong>Schule:</strong> Pictorius Berufskolleg</p>
+            </div>
+        </section>
+        <div style="text-align:center;margin:2rem 0;">
+            <button onclick="window.print()" style="padding:0.7rem 1.5rem;border-radius:8px;background:#2a5298;color:#fff;font-weight:bold;border:none;">Formelsammlung als PDF speichern</button>
+            <div style="text-align:center;margin:2rem 0;">
+        <button onclick="switchLanguage('de')" style="margin-right:1rem;padding:0.7rem 1.5rem;border-radius:8px;background:#e0eafc;color:#2a5298;font-weight:bold;border:none;">Deutsch</button>
+        <button onclick="switchLanguage('en')" style="padding:0.7rem 1.5rem;border-radius:8px;background:#e0eafc;color:#2a5298;font-weight:bold;border:none;">English</button>
+    </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Formelsammlung | Design by GitHub Copilot</p>
+    </footer>
+    <button id="darkModeToggle" onclick="toggleDarkMode()" title="Dark Mode" style="position:fixed;left:1.2rem;bottom:1.2rem;background:#ffd700;color:#2a5298;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-weight:bold;box-shadow:0 2px 8px rgba(42,82,152,0.12);font-size:1.5rem;display:flex;align-items:center;justify-content:center;transition:background 0.3s, color 0.3s;z-index:2000;">
+    <span id="darkModeIcon" style="font-size:1.5rem;">🌙</span>
+    </button>
+    <script>
+        // Dark Mode Umschalter
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+            if(document.body.classList.contains('dark-mode')) {
+                document.getElementById('darkModeIcon').textContent = '☀️';
+                document.getElementById('darkModeToggle').style.background = '#222';
+                document.getElementById('darkModeToggle').style.color = '#ffd700';
+            } else {
+                document.getElementById('darkModeIcon').textContent = '🌙';
+                document.getElementById('darkModeToggle').style.background = '#ffd700';
+                document.getElementById('darkModeToggle').style.color = '#2a5298';
+            }
+        }
+        if(localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('darkModeIcon').textContent = '☀️';
+            document.getElementById('darkModeToggle').style.background = '#222';
+            document.getElementById('darkModeToggle').style.color = '#ffd700';
+        }
+        // Formel-Suche
+        document.getElementById('formelSuche').addEventListener('input', function() {
+            var filter = this.value.toLowerCase();
+            var rows = document.querySelectorAll('#formelTabelle tbody tr');
+            rows.forEach(function(row) {
+                row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+        // Globale Suche
+        document.getElementById('globalSuche').addEventListener('input', function() {
+            var filter = this.value.toLowerCase();
+            var allRows = document.querySelectorAll('table tbody tr');
+            allRows.forEach(function(row) {
+                row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+        // Favoriten-Funktion
+        function toggleFavorite(btn) {
+            btn.classList.toggle('active');
+        }
+        // Kopieren-Funktion
+        function copyFormula(formel) {
+            navigator.clipboard.writeText(formel);
+            // Animation
+            var alertBox = document.createElement('div');
+            alertBox.textContent = 'Formel kopiert!';
+            alertBox.style.position = 'fixed';
+            alertBox.style.top = '20px';
+            alertBox.style.right = '20px';
+            alertBox.style.background = '#ffd700';
+            alertBox.style.color = '#222';
+            alertBox.style.padding = '0.7rem 1.2rem';
+            alertBox.style.borderRadius = '8px';
+            alertBox.style.zIndex = '9999';
+            alertBox.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
+            document.body.appendChild(alertBox);
+            setTimeout(function(){alertBox.remove();}, 1200);
+        }
+        // Mehrsprachigkeit Umschalter
+        function switchLanguage(lang) {
+            if(lang === 'en') {
+                document.querySelector('header h1').textContent = 'Formula Collection Electrical Engineering';
+                document.title = 'Formula Collection';
+                // Elektrotechnik
+                document.querySelector('#formelTabelleSection h2').textContent = 'Important Formulas Electrical Engineering';
+                // Mathematik
+                document.querySelector('#matheFormeln h2').textContent = 'Important Formulas Mathematics';
+                // Physik
+                document.querySelector('#physikFormeln h2').textContent = 'Important Formulas Physics';
+                // Kontakt
+                document.querySelector('#kontaktSection h2').textContent = 'Contact';
+                // Start-Button
+                var startBtn = document.querySelector('a[href="#formelTabelleSection"]');
+                if(startBtn) startBtn.textContent = 'Home';
+                // Tabellenüberschriften
+                var ths = document.querySelectorAll('table thead tr');
+                if(ths[0]) ths[0].innerHTML = '<th>Quantity</th><th>Formula</th><th>Unit</th><th>Description</th><th>Action</th>';
+                if(ths[1]) ths[1].innerHTML = '<th>Quantity</th><th>Formula</th><th>Description</th><th>Action</th>';
+                if(ths[2]) ths[2].innerHTML = '<th>Quantity</th><th>Formula</th><th>Description</th><th>Action</th>';
+                // Kontaktformular
+                var labels = document.querySelectorAll('#kontaktSection label');
+                if(labels[0]) labels[0].textContent = 'Name:';
+                if(labels[1]) labels[1].textContent = 'E-mail:';
+                if(labels[2]) labels[2].textContent = 'Message:';
+                var btn = document.querySelector('#kontaktSection button[type="submit"]');
+                if(btn) btn.textContent = 'Send';
+                // Kontaktbox
+                var kontaktBox = document.querySelector('#kontaktSection div');
+                if(kontaktBox) kontaktBox.innerHTML = '<p><strong>Name:</strong> Jannis Heming</p><p><strong>E-mail:</strong> jannisheming@gmail.com</p><p><strong>School:</strong> Pictorius Berufskolleg</p>';
+                // Footer
+                document.querySelector('footer p').textContent = '© 2025 Formula Collection | Design by GitHub Copilot';
+            } else {
+                document.querySelector('header h1').textContent = 'Formelsammlung Elektrotechnik';
+                document.title = 'Formelsammlung';
+                document.querySelector('#formelTabelleSection h2').textContent = 'Wichtige Formeln Elektrotechnik';
+                document.querySelector('#matheFormeln h2').textContent = 'Wichtige Formeln Mathematik';
+                document.querySelector('#physikFormeln h2').textContent = 'Wichtige Formeln Physik';
+                document.querySelector('#kontaktSection h2').textContent = 'Kontakt';
+                var startBtn = document.querySelector('a[href="#formelTabelleSection"]');
+                if(startBtn) startBtn.textContent = 'Start';
+                var ths = document.querySelectorAll('table thead tr');
+                if(ths[0]) ths[0].innerHTML = '<th>Größe</th><th>Formel</th><th>Einheit</th><th>Beschreibung</th><th>Aktion</th>';
+                if(ths[1]) ths[1].innerHTML = '<th>Größe</th><th>Formel</th><th>Beschreibung</th><th>Aktion</th>';
+                if(ths[2]) ths[2].innerHTML = '<th>Größe</th><th>Formel</th><th>Beschreibung</th><th>Aktion</th>';
+                var labels = document.querySelectorAll('#kontaktSection label');
+                if(labels[0]) labels[0].textContent = 'Name:';
+                if(labels[1]) labels[1].textContent = 'E-Mail:';
+                if(labels[2]) labels[2].textContent = 'Nachricht:';
+                var btn = document.querySelector('#kontaktSection button[type="submit"]');
+                if(btn) btn.textContent = 'Absenden';
+                var kontaktBox = document.querySelector('#kontaktSection div');
+                if(kontaktBox) kontaktBox.innerHTML = '<p><strong>Name:</strong> Jannis Heming</p><p><strong>E-Mail:</strong> jannisheming@gmail.com</p><p><strong>Schule:</strong> Pictorius Berufskolleg</p>';
+                document.querySelector('footer p').textContent = '© 2025 Formelsammlung | Design by GitHub Copilot';
+            }
+        }
+    </script>
+</body>
+</html>
